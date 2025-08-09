@@ -1,0 +1,41 @@
+services:
+  db:
+    image: ankane/pgvector:latest
+    container_name: ai-challenge-db
+    restart: always
+    environment:
+      POSTGRES_DB: ai_challenge
+      POSTGRES_USER: ai_challenger
+      POSTGRES_PASSWORD: ai_challenger
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+
+  ollama-webui:
+    image: ollamawebui/ollama-webui:latest
+    container_name: ollama-webui
+    ports:
+      - "3030:3030"
+    environment:
+      - PORT=3030
+      - OLLAMA_BASE_URL=http://ollama:11434
+    volumes:
+      - ollama_data:/root/.ollama
+
+volumes:
+  pg_data:
+  ollama_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${HOME}/.ollama
