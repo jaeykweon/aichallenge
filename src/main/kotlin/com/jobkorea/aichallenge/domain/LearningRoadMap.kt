@@ -1,6 +1,5 @@
 package com.jobkorea.aichallenge.domain
 
-class LearningRoadMap(
+data class LearningRoadMap(
     val content: String,
-) {
-}
+)

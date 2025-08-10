@@ -9,5 +9,4 @@ class ResumeContext(
     val careerSummary: String,
     val role: String,
     val skills: List<String>
-) {
-}
+)
