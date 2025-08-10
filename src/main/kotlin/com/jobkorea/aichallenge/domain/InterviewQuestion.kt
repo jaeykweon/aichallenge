@@ -1,6 +1,5 @@
 package com.jobkorea.aichallenge.domain
 
-class InterviewQuestion(
+data class InterviewQuestion(
     val content: String,
-) {
-}
+)
